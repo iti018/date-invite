@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amik, will you be my date?</title>
+<style>
+  body {
+    margin: 0; min-height: 100vh; padding: 20px; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #ffe3ea, #fff6ee);
+    font-family: Georgia, serif; color: #6b3045; text-align: center;
+  }
+  .card {
+    background: #fffdfb; max-width: 420px; width: 100%;
+    padding: 32px 24px; box-sizing: border-box; border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(180, 80, 110, 0.2);
+  }
+  h1 { font-size: 30px; margin: 10px 0; }
+  p { line-height: 1.6; }
+  .details { background: #ffeef2; border-radius: 16px; padding: 12px; }
+  button {
+    font-family: inherit; font-size: 18px; border: none;
+    border-radius: 30px; padding: 12px 28px; cursor: pointer;
+  }
+  #yes { background: #d9567a; color: white; transition: transform 0.2s; }
+  #area { position: relative; height: 140px; margin-top: 30px; }
+  #no {
+    position: absolute; left: 25%; top: 20px; width: 50%;
+    background: #f1e4e7; color: #6b3045; transition: all 0.25s;
+  }
+  #after { display: none; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div id="invite">
+    <div style="font-size:48px">💌</div>
+    <h1>Amik, will you go on a date with me?</h1>
+    <p>Let's look back at our 2026 dreams and create new ones for 2027.</p>
+    <div class="details">
+      📅 Thursday, December 31, 2026<br>
+      ⏰ When we wake up<br>
+      📍 To be decided (together?)
+    </div>
+    <p><button id="yes">Yes 💗</button></p>
+    <div id="area"><button id="no">No</button></div>
+  </div>
+
+  <div id="after">
+    <div style="font-size:48px">🥰</div>
+    <h1>Yay! It's a date!</h1>
+    <p><b>Our plan</b></p>
+    <p>☕ Slow morning and something warm to drink<br>
+       🔍 Review our 2026 dream board<br>
+       🎉 Celebrate what came true<br>
+       ✂️ Create our 2027 dream board<br>
+       🥂 Toast to the new year</p>
+    <p>Screenshot this and send it to me 💕</p>
+  </div>
+</div>
+
+<script>
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const words = ["Are you sure?", "Really? 🥺", "Think again!",
+                 "I'll make breakfast!", "Pretty please?", "Try the pink one 👆"];
+  let count = 0;
+
+  function runAway() {
+    no.textContent = words[count % words.length];
+    count++;
+    no.style.left = Math.random() * 50 + "%";
+    no.style.top = Math.random() * 90 + "px";
+    yes.style.transform = "scale(" + Math.min(1 + count * 0.08, 1.5) + ")";
+  }
+
+  no.addEventListener("mouseenter", runAway);
+  no.addEventListener("click", runAway);
+
+  yes.addEventListener("click", function () {
+    document.getElementById("invite").style.display = "none";
+    document.getElementById("after").style.display = "block";
+  });
+</script>
+</body>
+</html>
