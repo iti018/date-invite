@@ -57,7 +57,7 @@
        🎉 Celebrate what came true<br>
        ✂️ Create our 2027 dream board<br>
        🥂 Toast to the new year</p>
-    <p>Screenshot this and send it to me 💕</p>
+    <button id="tell" style="background:#d9567a; color:white">Send my yes 💕</button>
   </div>
 </div>
 
@@ -82,6 +82,15 @@
   yes.addEventListener("click", function () {
     document.getElementById("invite").style.display = "none";
     document.getElementById("after").style.display = "block";
+  });
+
+    document.getElementById("tell").addEventListener("click", function () {
+    const message = "Yes! It's a date 💗 See you when we wake up!";
+    if (navigator.share) {
+      navigator.share({ text: message }).catch(function () {});
+    } else {
+      prompt("Copy this and send it to me:", message);
+    }
   });
 </script>
 </body>
